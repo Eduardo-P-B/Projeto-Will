@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      CSP da ADR-004 replicada aqui porque o renderer é carregado via file://,
+      esquema em que o Chromium não dispara onHeadersReceived.
+      `frame-ancestors` é ignorado em <meta> pela spec e fica só no cabeçalho HTTP.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Autoescola</title>
+    <link rel="stylesheet" href="./vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="./styles/app.css" />
+  </head>
+  <body class="bg-body-tertiary">
+    <div id="app" class="min-vh-100"></div>
+    <noscript>
+      <div class="container py-5">
+        <div class="alert alert-danger" role="alert">
+          O JavaScript é necessário para executar o sistema.
+        </div>
+      </div>
+    </noscript>
+    <script src="./vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

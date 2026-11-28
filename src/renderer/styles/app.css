@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  min-width: 320px;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(13, 110, 253, 0.45);
+  outline-offset: 2px;
+}
+
+.card {
+  border-radius: 0.75rem;
+}
+
+.navbar .nav-link.active {
+  font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+  .navbar .d-flex.align-items-center.gap-2.text-white {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* Impressão (relatório individual do aluno — RN-12): esconde navegação, rodapé e controles. */
+@media print {
+  .navbar,
+  footer,
+  .no-print,
+  .btn {
+    display: none !important;
+  }
+  main.container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}
